@@ -6,7 +6,7 @@
 window.NR = {
   // Google Apps Script web app URL for RSVPs (from the "Neha & Ross RSVPs" sheet).
   // Leave empty to turn the name lookup and RSVP page off.
-  api: '',
+  api: 'https://script.google.com/macros/s/AKfycbyPU4e8VD30Nxcb2y93loGjiIYrJ-ebrt5RkjcJDHN0rfDoeaxW0UrD3zcmcPZDqImw/exec',
   key: 'camino-27'
 };
 (function () {
