@@ -26,7 +26,7 @@
       '<p class="ev-title">' + esc(ev.title) + '</p>' +
       '<p>' + place + (ev.area ? '<br>' + esc(ev.area) : '') + '</p>' +
       (ev.time ? '<p class="ev-meta">' + esc(ev.time) + '</p>' : '') +
-      (ev.attire ? '<p class="ev-meta">Attire: ' + esc(ev.attire) + '</p>' : '') +
+      (ev.attire ? '<p class="ev-meta attire"><a href="attire.html">' + esc(ev.attire) + '</a></p>' : '') +
       (ev.details ? '<p class="ev-details">' + esc(ev.details) + '</p>' : '') +
       '<span class="anchor bottom" data-a="b' + i + '"></span>' +
       '</article>' + (i % 2 ? BIKE : PINES) + '</div>';

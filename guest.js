@@ -6,7 +6,7 @@
   var STORE = 'nr-guest';
   var FRIDAY = {   // what everyone sees before we know who they are
     key: 'Friday', title: 'Sangeet & Ceremony', day: 'Friday', date: 'June 4, 2027',
-    shortDate: 'June 4th', place: 'Cerritos, CA', time: '', placeLink: '', area: '', attire: '', details: ''
+    shortDate: 'June 4th', place: 'Cerritos, CA', time: '5:30 PM until late', placeLink: '', area: '', attire: '', details: ''
   };
 
   function read() {

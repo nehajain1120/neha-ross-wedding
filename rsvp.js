@@ -59,11 +59,17 @@
       return;
     }
 
+    // "You're invited to": a little ticket for each event this guest can see
+    html += '<div class="invite-strip" aria-label="Your invitation">' + data.events.map(function (ev, i) {
+      return '<div class="ticket' + (i % 2 ? ' alt' : '') + '">' +
+        '<p class="ticket-day">' + esc(ev.day ? ev.day + ', ' : '') + esc((ev.date || '').replace(/, \d{4}$/, '')) + '</p>' +
+        '<p class="ticket-title">' + esc(ev.title) + '</p>' +
+        '<p class="ticket-meta">' + esc([ev.time, ev.area || ev.place].filter(String).join(' · ')) + '</p></div>';
+    }).join('') + '</div>';
     if (data.responded) {
-      html += '<p class="rsvp-banner">We already have an RSVP for your party. Here’s what we have, so feel free to make changes.</p>';
-    }
-    if (data.people.length > 1) {
-      html += '<p class="rsvp-intro">You can RSVP for everyone in your party here.</p>';
+      html += '<p class="rsvp-banner"><span aria-hidden="true">✓</span> We already have your RSVP! Make any changes below and hit save.</p>';
+    } else if (data.people.length > 1) {
+      html += '<p class="rsvp-intro">You can RSVP for everyone in your party below.</p>';
     }
     html += '<form id="rsvp-form" novalidate>';
     data.people.forEach(function (p, i) {
@@ -86,7 +92,7 @@
       });
       html += '<div class="extras">' +
         '<label class="field diet"><span>Dietary needs or allergies <em>(optional)</em></span><input type="text" name="' + id + '-diet" value="' + esc(p.dietary) + '" placeholder="e.g. vegetarian, nut allergy"></label>' +
-        '<label class="field"><span>Email for wedding updates <em>(optional)</em></span><input type="email" name="' + id + '-email" value="' + esc(p.email) + '" autocomplete="' + (p.you ? 'email' : 'off') + '" inputmode="email"></label>' +
+        '<label class="field"><span>Email for wedding updates' + (p.you ? '' : ' <em>(optional)</em>') + '</span><input type="email" name="' + id + '-email" value="' + esc(p.email) + '" autocomplete="' + (p.you ? 'email' : 'off') + '" inputmode="email"' + (p.you ? ' required' : '') + '></label>' +
         '</div></fieldset>';
     });
     html += '<fieldset class="rsvp-card party"><legend class="person-name">A few more details</legend>' +
@@ -95,7 +101,7 @@
       '<label class="field"><span>Anything else we should know? <em>(optional)</em></span><textarea name="message" rows="3" placeholder="Questions for us, or anything else on your mind">' + esc(data.party.message) + '</textarea></label>' +
       '</fieldset>' +
       '<p class="rsvp-error" id="rsvp-error" role="alert" hidden></p>' +
-      '<div class="rsvp-submit"><button class="btn" type="submit">Send RSVP</button></div>' +
+      '<div class="rsvp-submit"><button class="btn" type="submit">' + (data.responded ? 'Save changes' : 'Send RSVP') + '</button></div>' +
       '</form>';
     app.innerHTML = html;
 
@@ -142,7 +148,9 @@
     });
     var phone = form.elements.phone.value.trim(), address = form.elements.address.value.trim();
     if ((phone.match(/\d/g) || []).length < 7) bad(form.elements.phone, 'Please add a phone number.');
-    if (!emails) bad(form.querySelector('fieldset.person input[type=email]'), 'Please add at least one email so we can send updates.');
+    var mine = form.querySelector('fieldset.person input[type=email][required]');
+    if (mine && !mine.value.trim()) bad(mine, 'Please add your email so we can send you updates.');
+    else if (!emails) bad(form.querySelector('fieldset.person input[type=email]'), 'Please add at least one email so we can send updates.');
 
     if (problems.length) {
       err.hidden = false;
@@ -160,7 +168,7 @@
         render(true);
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = 'Send RSVP';
+        btn.disabled = false; btn.textContent = data.responded ? 'Save changes' : 'Send RSVP';
         err.hidden = false;
         err.textContent = 'Sorry, that didn’t go through. Please try again, or text Neha or Ross if it keeps happening.';
       });
