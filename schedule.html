@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <script src="gate.js?v=1"></script>
+  <script src="gate.js?v=2"></script>
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>What's the Plan? | Neha &amp; Ross</title>
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="page">
@@ -27,6 +27,8 @@
   </nav>
 
   <p class="names small"><a href="index.html">Neha <span class="amp">&amp;</span> Ross</a></p>
+
+  <p class="hello" data-guest-show hidden>Your plan, <strong data-guest="first"></strong> · <a href="find.html" data-not-you>Not you?</a></p>
 
   <section class="trail" aria-label="Wedding weekend trail map">
     <svg class="trail-svg" aria-hidden="true" focusable="false">
@@ -53,36 +55,17 @@
       <span class="anchor" data-a="start"></span>
     </div>
 
-    <div class="trail-row">
-      <article class="date-card left">
-        <span class="pin" data-a="p1">1</span>
-        <p class="day">Friday</p>
-        <h2>June 4th</h2>
-        <p>Cerritos, CA</p>
-        <span class="anchor bottom" data-a="b1"></span>
-      </article>
-      <svg class="deco deco-pines" viewBox="0 0 70 60" aria-hidden="true" focusable="false">
-        <g fill="#3F7A4F">
-          <path d="M8 56 L20 30 L16 30 L25 12 L34 30 L30 30 L42 56 Z"/>
-          <path d="M36 58 L45 40 L42 40 L50 26 L58 40 L55 40 L64 58 Z" opacity=".75"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="trail-row">
-      <article class="date-card alt right">
-        <span class="pin" data-a="p2">2</span>
-        <p class="day">Saturday</p>
-        <h2>June 5th</h2>
-        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Offshore+9+Huntington+Beach+CA" target="_blank" rel="noopener">Offshore 9</a><br>Huntington Beach, CA</p>
-        <span class="anchor bottom" data-a="b2"></span>
-      </article>
-      <svg class="deco deco-bike" viewBox="0 0 80 50" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="#E8705A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="17" cy="32" r="13"/><circle cx="63" cy="32" r="13"/>
-          <path d="M17 32 L34 32 L28 14 M34 32 L54 14 L28 14 M54 14 L63 32 M23 12 H33 M50 8 L54 14 L59 13 Q63 13 62 18"/>
-        </g>
-      </svg>
+    <div id="stops">
+      <div class="trail-row">
+        <article class="date-card left">
+          <span class="pin" data-a="p0">1</span>
+          <p class="day">Friday</p>
+          <h2>June 4th</h2>
+          <p class="ev-title">Sangeet &amp; Ceremony</p>
+          <p>Cerritos, CA</p>
+          <span class="anchor bottom" data-a="b0"></span>
+        </article>
+      </div>
     </div>
 
     <div class="trail-end">
@@ -95,6 +78,8 @@
     <p>Times and more details for each day are coming soon, so check back!</p>
   </section>
 </div>
-<script src="trail.js?v=1"></script>
+<script src="guest.js?v=1"></script>
+<script src="plan.js?v=1"></script>
+<script src="trail.js?v=2"></script>
 </body>
 </html>

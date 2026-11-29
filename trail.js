@@ -1,12 +1,11 @@
 // Draws the dotted hiking trail on "What's the Plan?", winding from the
-// trailhead sign to each day's card and down to the beach.
+// trailhead sign through each event's card (plan.js) to the heart at the end.
 (function () {
   var trail = document.querySelector('.trail');
   if (!trail) return;
   var svg = trail.querySelector('.trail-svg');
   var route = svg.querySelector('.route');
   var reveal = svg.querySelector('.reveal');
-  var segments = [['start', 'p1'], ['b1', 'p2'], ['b2', 'end']];
   var animated = false;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -22,6 +21,9 @@
     if (!w || !h) return;
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
     var swing = Math.min(w * 0.22, 90);
+    var n = trail.querySelectorAll('.pin[data-a^="p"]').length, segments = [], from = 'start';
+    for (var k = 0; k < n; k++) { segments.push([from, 'p' + k]); from = 'b' + k; }
+    segments.push([from, 'end']);
     var d = segments.map(function (seg, i) {
       var a = point(seg[0]), b = point(seg[1]);
       var dy = b.y - a.y;
@@ -50,6 +52,7 @@
     trail.classList.add('drawn');
   }
 
+  window.drawTrail = draw;
   draw();
   window.addEventListener('load', draw);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

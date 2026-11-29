@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>window.NR_SKIP_GUEST = true;</script>
+  <script src="gate.js?v=2"></script>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find your invitation | Neha &amp; Ross</title>
+  <meta name="theme-color" content="#FCF6D9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body class="find-page">
+<main class="page find">
+  <p class="names small"><span>Neha <span class="amp">&amp;</span> Ross</span></p>
+
+  <svg class="find-sign" viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+    <g fill="#3F7A4F">
+      <path d="M34 108 L50 74 L44 74 L56 50 L50 50 L62 28 L74 50 L68 50 L80 74 L74 74 L90 108 Z"/>
+      <path d="M8 112 L20 88 L16 88 L25 70 L21 70 L30 54 L39 70 L35 70 L44 88 L40 88 L52 112 Z" opacity=".75"/>
+      <path d="M168 110 L182 82 L177 82 L188 60 L183 60 L194 40 L205 60 L200 60 L211 82 L206 82 L220 110 Z"/>
+      <path d="M206 114 L216 94 L213 94 L221 80 L218 80 L225 68 L232 80 L229 80 L237 94 L234 94 L244 114 Z" opacity=".75"/>
+    </g>
+    <g fill="#7A5C43"><rect x="57" y="104" width="6" height="10" rx="1"/><rect x="191" y="106" width="6" height="10" rx="1"/></g>
+    <rect x="116" y="38" width="9" height="96" rx="2" fill="#A9744F"/>
+    <rect x="66" y="18" width="110" height="30" rx="5" fill="#fff" stroke="#E8705A" stroke-width="2.5"/>
+    <text x="121" y="38.5" text-anchor="middle" class="sign-text" fill="#3F7A4F">GUEST LIST</text>
+    <path d="M86 58 H158 L170 71 L158 84 H86 Z" fill="#E8705A"/>
+    <text x="125" y="75.5" text-anchor="middle" class="sign-text small" fill="#FCF6D9">check in</text>
+    <ellipse cx="120.5" cy="134" rx="22" ry="4" fill="#E8705A" opacity=".18"/>
+  </svg>
+
+  <form class="find-card" id="find" autocomplete="on" novalidate>
+    <h1>Who's here?</h1>
+    <p class="find-help">Type your first and last name so we can find your invitation.</p>
+    <div class="find-row">
+      <label class="sr-only" for="name">Your full name</label>
+      <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="First and last name" required>
+      <button type="submit">Find me</button>
+    </div>
+    <p class="find-msg" id="msg" role="status" aria-live="polite"></p>
+    <div class="find-options" id="options" hidden></div>
+  </form>
+
+  <p class="find-foot">Not sure what name we have for you? Text Neha or Ross and we'll sort it out.</p>
+</main>
+<script src="guest.js?v=1"></script>
+<script>
+(function () {
+  var form = document.getElementById('find'), input = document.getElementById('name');
+  var msg = document.getElementById('msg'), opts = document.getElementById('options');
+  var btn = form.querySelector('button');
+
+  function nextPage() {
+    var n = new URLSearchParams(location.search).get('next') || '';
+    return /^[a-z0-9-]+\.html([?#][\w=&#%-]*)?$/i.test(n) && !/^(find|welcome)\.html/.test(n) ? n : 'index.html';
+  }
+  function welcome(res) {
+    opts.hidden = true;
+    msg.className = 'find-msg yay';
+    msg.textContent = 'Hi ' + res.viewer.first + '! So glad you’re here.';
+    setTimeout(function () { location.replace(nextPage()); }, 1100);
+  }
+  function busy(on) {
+    btn.disabled = on; input.readOnly = on;
+    btn.textContent = on ? 'Looking…' : 'Find me';
+  }
+  function fail() {
+    msg.className = 'find-msg';
+    msg.textContent = 'Something went wrong on our end. Please try again in a minute.';
+  }
+
+  if (!Guest.enabled()) { location.replace(nextPage()); return; }
+  var existing = Guest.data();
+  if (existing && !/[?&]change/.test(location.search)) { location.replace(nextPage()); return; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = input.value.trim();
+    opts.hidden = true; opts.innerHTML = '';
+    if (name.split(/\s+/).length < 2) {
+      msg.className = 'find-msg';
+      msg.textContent = 'Please type your first and last name.';
+      input.focus();
+      return;
+    }
+    busy(true); msg.className = 'find-msg'; msg.textContent = '';
+    Guest.lookup(name).then(function (res) {
+      busy(false);
+      if (res.ok && res.match === 'one') return welcome(res);
+      if (res.ok && res.match === 'many') {
+        msg.textContent = 'We found a few people with that name. Which one are you?';
+        res.options.forEach(function (o) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.textContent = o.name;
+          b.addEventListener('click', function () {
+            busy(true);
+            Guest.choose(o.code).then(function (r) { busy(false); r.ok ? welcome(r) : fail(); }, function () { busy(false); fail(); });
+          });
+          opts.appendChild(b);
+        });
+        opts.hidden = false;
+        return;
+      }
+      msg.className = 'find-msg';
+      msg.textContent = res.error === 'fullname' ? 'Please type your first and last name.'
+        : res.error === 'notfound' ? 'Hmm, we couldn’t find that name. Try the name we’d have on your invitation, or text Neha or Ross.'
+        : 'Something went wrong on our end. Please try again in a minute.';
+    }, function () { busy(false); fail(); });
+  });
+  input.focus();
+})();
+</script>
+</body>
+</html>
