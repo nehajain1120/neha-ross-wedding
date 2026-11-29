@@ -91,7 +91,7 @@
     });
     html += '<fieldset class="rsvp-card party"><legend class="person-name">A few more details</legend>' +
       '<label class="field"><span>Phone number</span><input type="tel" name="phone" value="' + esc(data.party.phone) + '" autocomplete="tel" placeholder="(555) 123-4567"></label>' +
-      '<label class="field"><span>Mailing address</span><textarea name="address" rows="3" autocomplete="street-address" placeholder="Street, apartment, city, state and ZIP">' + esc(data.party.address) + '</textarea></label>' +
+      '<label class="field"><span>Mailing address <em>(optional)</em></span><textarea name="address" rows="3" autocomplete="street-address" placeholder="Street, apartment, city, state and ZIP">' + esc(data.party.address) + '</textarea></label>' +
       '<label class="field"><span>Anything else we should know? <em>(optional)</em></span><textarea name="message" rows="3" placeholder="Questions for us, or anything else on your mind">' + esc(data.party.message) + '</textarea></label>' +
       '</fieldset>' +
       '<p class="rsvp-error" id="rsvp-error" role="alert" hidden></p>' +
@@ -142,7 +142,6 @@
     });
     var phone = form.elements.phone.value.trim(), address = form.elements.address.value.trim();
     if ((phone.match(/\d/g) || []).length < 7) bad(form.elements.phone, 'Please add a phone number.');
-    if (address.length < 8) bad(form.elements.address, 'Please add a mailing address.');
     if (!emails) bad(form.querySelector('fieldset.person input[type=email]'), 'Please add at least one email so we can send updates.');
 
     if (problems.length) {
