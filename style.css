@@ -445,3 +445,5 @@ fieldset.rsvp-card { position: relative; padding-top: 1.6rem; }
   font-weight: 600; font-style: normal; font-size: clamp(1.75rem, 6.5vw, 2.4rem); line-height: 1.15; color: var(--coral);
 }
 .rsvp-heading + .deadline-note { margin-top: .7rem; }
+/* RSVP heading: green, plain letterforms (no curly J) */
+.rsvp-heading { color: var(--green); font-variation-settings: "SOFT" 50, "WONK" 0; }
