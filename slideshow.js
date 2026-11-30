@@ -7,12 +7,12 @@
   var stack = document.getElementById('stack');
   if (!stack) return;
 
-  var TOTAL = 16;          // photos: images/photo-01.jpg ... photo-16.jpg
+  var TOTAL = 17;          // photos: images/photo-01.jpg ... photo-17.jpg
   var INTERVAL = 2000;     // ms between photos
   var LEAVE_MS = 450;      // how long the top photo takes to slide away
   var SWIPE_MIN = 50;      // px a finger must travel to count as a swipe
 
-  function src(n) { return 'images/photo-' + (n < 10 ? '0' : '') + n + '.jpg?v=5'; }
+  function src(n) { return 'images/photo-' + (n < 10 ? '0' : '') + n + '.jpg?v=6'; }
   function wrap(n) { return ((n - 1) % TOTAL) + 1; }
 
   // The stack starts with photos 1-4 (1 on top); photo 5 comes in next.
