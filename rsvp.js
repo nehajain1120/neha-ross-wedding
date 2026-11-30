@@ -36,6 +36,15 @@
     });
   }
 
+  function relatedNote() {
+    var r = (data.related || []).filter(String);
+    if (!r.length) return '';
+    var names = r.length === 1 ? r[0] : r.slice(0, -1).join(', ') + ' and ' + r[r.length - 1];
+    var tpl = Guest.text('rsvp_related', '{names} have their own invitation, so they’ll RSVP separately on the site.');
+    if (r.length === 1) tpl = tpl.replace(/\bhave their own\b/, 'has their own');
+    return '<p class="rsvp-related"><span aria-hidden="true">💌</span> ' + tpl.replace('{names}', '<strong>' + esc(names) + '</strong>') + '</p>';
+  }
+
   function render(justSaved) {
     var evById = {};
     data.events.forEach(function (e) { evById[e.key] = e; });
@@ -50,7 +59,7 @@
             return esc(evById[k].title) + ' ' + (v === 'Yes' ? '✔︎ yes' : v === 'No' ? '✘ no' : '(no answer yet)');
           }).join(' · ') + '</li>';
         }).join('') +
-        '</ul><p class="small">' + Guest.text('rsvp_thanks_note', 'Need to change something? Come back here anytime before January 8.') + '</p>' +
+        '</ul>' + relatedNote() + '<p class="small">' + Guest.text('rsvp_thanks_note', 'Need to change something? Come back here anytime before January 8.') + '</p>' +
         '<button type="button" class="btn ghost" id="edit">Edit our RSVP</button> ' +
         '<a class="btn" href="schedule.html">See the plan</a></div>';
       app.innerHTML = html;
@@ -71,6 +80,7 @@
     } else if (data.people.length > 1) {
       html += '<p class="rsvp-intro">' + Guest.text('rsvp_intro', 'You can RSVP for everyone in your party below.') + '</p>';
     }
+    html += relatedNote();
     html += '<form id="rsvp-form" novalidate>';
     data.people.forEach(function (p, i) {
       var id = 'p' + i;
