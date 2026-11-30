@@ -92,7 +92,7 @@
       });
       html += '<div class="extras">' +
         '<label class="field diet"><span>Dietary needs or allergies <em>(optional)</em></span><input type="text" name="' + id + '-diet" value="' + esc(p.dietary) + '" placeholder="e.g. vegetarian, nut allergy"></label>' +
-        '<label class="field"><span>Email for wedding updates</span><input type="email" name="' + id + '-email" value="' + esc(p.email) + '" autocomplete="' + (p.you ? 'email' : 'off') + '" inputmode="email"' + (p.you ? ' required' : '') + '></label>' +
+        '<label class="field"><span>Email for wedding updates' + (p.you ? '' : ' <em>(optional)</em>') + '</span><input type="email" name="' + id + '-email" value="' + esc(p.email) + '" autocomplete="' + (p.you ? 'email' : 'off') + '" inputmode="email"' + (p.you ? ' required' : '') + '></label>' +
         '</div></fieldset>';
     });
     html += '<fieldset class="rsvp-card party"><legend class="person-name">A few more details</legend>' +
