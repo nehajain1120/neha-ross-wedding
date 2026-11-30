@@ -51,6 +51,7 @@
         if (/^[a-z0-9-]+\.html(#[\w-]*)?$/i.test(url)) return '<a href="' + esc(url) + '">' + text + '</a>';
         return text;
       })
+      .replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})\b/g, '$1&nbsp;$2')
       .replace(/\n/g, '<br>');
   }
   function applyContent() {
