@@ -426,3 +426,9 @@ fieldset.rsvp-card { position: relative; padding-top: 1.6rem; }
 }
 .rsvp-related strong { font-weight: 700; }
 .rsvp-thanks .rsvp-related { margin: .25rem 0 1rem; text-align: left; }
+
+.deadline-note {
+  margin: .35rem auto 0; max-width: 27rem; text-align: center; text-wrap: balance;
+  font-size: .9rem; line-height: 1.5; color: var(--ink); opacity: .85;
+}
+.deadline-note + .hello { margin-top: .9rem !important; }
