@@ -59,7 +59,7 @@
             return esc(evById[k].title) + ' ' + (v === 'Yes' ? '✔︎ yes' : v === 'No' ? '✘ no' : '(no answer yet)');
           }).join(' · ') + '</li>';
         }).join('') +
-        '</ul>' + relatedNote() + '<p class="small">' + Guest.text('rsvp_thanks_note', 'Need to change something? Come back here anytime before January 8.') + '</p>' +
+        '</ul>' + relatedNote() + '<p class="small">' + Guest.text('rsvp_thanks_note', 'Need to change something? Come back here anytime before January 22.') + '</p>' +
         '<button type="button" class="btn ghost" id="edit">Edit our RSVP</button> ' +
         '<a class="btn" href="schedule.html">See the plan</a></div>';
       app.innerHTML = html;
