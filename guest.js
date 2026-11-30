@@ -126,6 +126,7 @@
       body.code = s.code;
       return post(body).then(function (res) {
         if (!res.ok) return res;
+        if (res.viewer) { write(res); return res; }   // the sheet sent back the updated invitation
         return Guest.refresh().then(function () { return res; });
       });
     },

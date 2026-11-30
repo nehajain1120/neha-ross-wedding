@@ -9,6 +9,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -469,6 +471,19 @@
   });
 
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+})();
+</script>
+<script>
+// While guests watch Ross bike up the hill, wake up the RSVP sheet and grab the
+// site's wording, so the next steps (finding their name) are quicker.
+// Same address as NR.api in gate.js.
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbyPU4e8VD30Nxcb2y93loGjiIYrJ-ebrt5RkjcJDHN0rfDoeaxW0UrD3zcmcPZDqImw/exec';
+  try {
+    fetch(API + '?key=camino-27&action=content').then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.content) { try { localStorage.setItem('nr-content', JSON.stringify(j.content)); } catch (e) {} }
+    }).catch(function () {});
+  } catch (e) {}
 })();
 </script>
 </body>

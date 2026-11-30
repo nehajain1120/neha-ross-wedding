@@ -22,17 +22,32 @@
 
   var data = null;
 
+  // Show the invitation we already have right away, then quietly check the sheet
+  // for anything newer. If something changed (and they haven't started typing),
+  // redraw with the latest.
+  var touched = false, shown = '';
+  app.addEventListener('input', function () { touched = true; });
+  app.addEventListener('change', function () { touched = true; });
+
+  function show(d) {
+    data = d;
+    shown = JSON.stringify(d);
+    Guest.repaint();
+    render();
+  }
+
   function load() {
     var cached = Guest.data();
+    if (cached) show(cached);
     Guest.refresh().then(function (res) {
-      data = res || cached;
-      if (!data) return message('<h2>Hmm, something went wrong.</h2><p>Please refresh the page and try again.</p>');
-      Guest.repaint();
-      render();
+      if (res) {
+        if (!cached || (!touched && JSON.stringify(res) !== shown)) show(res);
+        else data = res;
+      } else if (!cached) {
+        message('<h2>Hmm, something went wrong.</h2><p>Please refresh the page and try again.</p>');
+      }
     }, function () {
-      data = cached;
-      if (data) { Guest.repaint(); render(); }
-      else message('<h2>Hmm, something went wrong.</h2><p>Please check your connection and refresh the page.</p>');
+      if (!cached) message('<h2>Hmm, something went wrong.</h2><p>Please check your connection and refresh the page.</p>');
     });
   }
 

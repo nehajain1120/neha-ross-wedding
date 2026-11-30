@@ -11,6 +11,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,7 +52,7 @@
 
   <p class="find-foot" data-text="find_footer">Not sure what name we have for you? Text Neha or Ross and we'll sort it out.</p>
 </main>
-<script src="guest.js?v=4"></script>
+<script src="guest.js?v=5"></script>
 <script>
 (function () {
   var form = document.getElementById('find'), input = document.getElementById('name');
@@ -65,7 +67,7 @@
     opts.hidden = true;
     msg.className = 'find-msg yay';
     msg.textContent = 'Hi ' + res.viewer.first + '! So glad you’re here.';
-    setTimeout(function () { location.replace(nextPage()); }, 1100);
+    setTimeout(function () { location.replace(nextPage()); }, 500);
   }
   function busy(on) {
     btn.disabled = on; input.readOnly = on;
