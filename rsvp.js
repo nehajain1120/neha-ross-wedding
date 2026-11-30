@@ -42,7 +42,7 @@
     var html = '';
     if (justSaved) {
       html += '<div class="rsvp-card rsvp-thanks"><h2>Thank you, ' + esc(data.viewer.first) + '! 💌</h2>' +
-        '<p>We got your RSVP. Here’s what we have:</p><ul>' +
+        '<p>' + Guest.text('rsvp_thanks', 'We got your RSVP. Here’s what we have:') + '</p><ul>' +
         data.people.map(function (p) {
           var n = p.unknown ? (p.given || p.name) : p.name;
           return '<li><strong>' + esc(n) + '</strong>: ' + p.events.map(function (k) {
@@ -50,7 +50,7 @@
             return esc(evById[k].title) + ' ' + (v === 'Yes' ? '✔︎ yes' : v === 'No' ? '✘ no' : '(no answer yet)');
           }).join(' · ') + '</li>';
         }).join('') +
-        '</ul><p class="small">Need to change something? Come back here anytime before January 8.</p>' +
+        '</ul><p class="small">' + Guest.text('rsvp_thanks_note', 'Need to change something? Come back here anytime before January 8.') + '</p>' +
         '<button type="button" class="btn ghost" id="edit">Edit our RSVP</button> ' +
         '<a class="btn" href="schedule.html">See the plan</a></div>';
       app.innerHTML = html;
@@ -67,9 +67,9 @@
         '<p class="ticket-meta">' + esc([ev.time, ev.area || ev.place].filter(String).join(' · ')) + '</p></div>';
     }).join('') + '</div>';
     if (data.responded) {
-      html += '<p class="rsvp-banner"><span aria-hidden="true">✓</span> We already have your RSVP! Make any changes below and hit save.</p>';
+      html += '<p class="rsvp-banner"><span aria-hidden="true">✓</span> ' + Guest.text('rsvp_already', 'We already have your RSVP! Make any changes below and hit save.') + '</p>';
     } else if (data.people.length > 1) {
-      html += '<p class="rsvp-intro">You can RSVP for everyone in your party below.</p>';
+      html += '<p class="rsvp-intro">' + Guest.text('rsvp_intro', 'You can RSVP for everyone in your party below.') + '</p>';
     }
     html += '<form id="rsvp-form" novalidate>';
     data.people.forEach(function (p, i) {

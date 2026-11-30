@@ -16,6 +16,7 @@
     return s && s.code ? s : null;
   }
   function write(data) {
+    if (data.content) saveContent(data.content);
     var s = JSON.stringify({ code: data.viewer.code, data: data, at: Date.now() });
     try { localStorage.setItem(STORE, s); } catch (e) {}
     try { sessionStorage.setItem(STORE, s); } catch (e) {}
@@ -23,6 +24,58 @@
   function clear() {
     try { localStorage.removeItem(STORE); } catch (e) {}
     try { sessionStorage.removeItem(STORE); } catch (e) {}
+  }
+
+  // Website wording from the "Website text", "FAQ" and "Shopping" tabs of the sheet
+  var CONTENT = 'nr-content';
+  function saveContent(c) {
+    try { localStorage.setItem(CONTENT, JSON.stringify(c)); } catch (e) {}
+    window.NR_CONTENT = c;
+  }
+  function loadContent() {
+    if (window.NR_CONTENT) return window.NR_CONTENT;
+    try { return JSON.parse(localStorage.getItem(CONTENT) || 'null'); } catch (e) { return null; }
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // **bold**, [text](page.html or https://...), and line breaks
+  function fmt(s) {
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, text, url) {
+        url = url.replace(/&amp;/g, '&');
+        if (/^https:\/\//i.test(url)) return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + text + '</a>';
+        if (/^[a-z0-9-]+\.html(#[\w-]*)?$/i.test(url)) return '<a href="' + esc(url) + '">' + text + '</a>';
+        return text;
+      })
+      .replace(/\n/g, '<br>');
+  }
+  function applyContent() {
+    var c = loadContent();
+    if (!c) return;
+    var t = c.text || {};
+    document.querySelectorAll('[data-text]').forEach(function (el) {
+      var v = t[el.getAttribute('data-text')];
+      if (v != null && String(v).trim()) { var h = fmt(v); if (el.innerHTML !== h) el.innerHTML = h; }
+    });
+    var faq = document.getElementById('faq-list');
+    if (faq && c.faq && c.faq.length) {
+      var open = {};
+      faq.querySelectorAll('details[open] summary').forEach(function (s) { open[s.textContent] = 1; });
+      var h = c.faq.map(function (f) {
+        return '<details class="faq"' + (open[f.q] ? ' open' : '') + '><summary>' + esc(f.q) + '</summary><p>' + fmt(f.a) + '</p></details>';
+      }).join('');
+      if (faq.getAttribute('data-h') !== h) { faq.innerHTML = h; faq.setAttribute('data-h', h); }
+    }
+    var shop = document.getElementById('shop-list');
+    if (shop && c.shop && c.shop.length) {
+      shop.innerHTML = c.shop.filter(function (x) { return /^https:\/\//i.test(x.link); }).map(function (x) {
+        return '<li><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a></li>';
+      }).join('');
+    }
   }
 
   function get(params) {
@@ -82,6 +135,18 @@
       location.href = 'find.html?next=' + encodeURIComponent(page);
     },
     onChange: function (fn) { listeners.push(fn); fn(Guest.data()); },
+    text: function (key, fallback) {
+      var c = loadContent(), v = c && c.text && c.text[key];
+      return v != null && String(v).trim() ? fmt(v) : fallback;
+    },
+    fmt: fmt,
+    // pages people see before they've told us who they are (find.html)
+    loadPublicContent: function () {
+      if (!Guest.enabled()) return;
+      get({ action: 'content' }).then(function (res) {
+        if (res && res.ok && res.content) { saveContent(res.content); applyContent(); }
+      }).catch(function () {});
+    },
     // "Cerritos & Huntington Beach, CA" / "June 4–5, 2027"
     where: function () {
       var places = Guest.events().map(function (e) { return e.area || e.place; }).filter(String);
@@ -108,6 +173,7 @@
     document.querySelectorAll('[data-guest="where"]').forEach(function (el) { el.textContent = Guest.where(); });
     document.querySelectorAll('[data-guest="when"]').forEach(function (el) { el.textContent = Guest.when(); });
     document.querySelectorAll('[data-guest-show]').forEach(function (el) { el.hidden = !d; });
+    applyContent();
     listeners.forEach(function (fn) { fn(d); });
   }
   document.addEventListener('click', function (e) {

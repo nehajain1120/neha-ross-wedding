@@ -37,8 +37,8 @@
   </svg>
 
   <form class="find-card" id="find" autocomplete="on" novalidate>
-    <h1>Who's here?</h1>
-    <p class="find-help">Type your first and last name so we can find your invitation.</p>
+    <h1 data-text="find_heading">Who's here?</h1>
+    <p class="find-help" data-text="find_help">Type your first and last name so we can find your invitation.</p>
     <div class="find-row">
       <label class="sr-only" for="name">Your full name</label>
       <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" spellcheck="false" placeholder="First and last name" required>
@@ -48,9 +48,9 @@
     <div class="find-options" id="options" hidden></div>
   </form>
 
-  <p class="find-foot">Not sure what name we have for you? Text Neha or Ross and we'll sort it out.</p>
+  <p class="find-foot" data-text="find_footer">Not sure what name we have for you? Text Neha or Ross and we'll sort it out.</p>
 </main>
-<script src="guest.js?v=2"></script>
+<script src="guest.js?v=3"></script>
 <script>
 (function () {
   var form = document.getElementById('find'), input = document.getElementById('name');
@@ -77,6 +77,7 @@
   }
 
   if (!Guest.enabled()) { location.replace(nextPage()); return; }
+  Guest.loadPublicContent();
   var existing = Guest.data();
   if (existing && !/[?&]change/.test(location.search)) { location.replace(nextPage()); return; }
 
